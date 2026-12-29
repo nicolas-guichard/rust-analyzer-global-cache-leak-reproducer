@@ -1,14 +1,14 @@
-struct Comparable;
-impl PartialEq<Comparable> for () {
-    fn eq(&self, _: &Comparable) -> bool {
-        true
+struct Convertible;
+impl From<Convertible> for () {
+    fn from(_: Convertible) -> Self {
+        ()
     }
 }
 
-fn either_broke_because_of_mismatch() -> bool {
-    () == Comparable
+fn or_broke_by_being_ambiguous() -> bool {
+    () == Convertible.into()
 }
 
 fn main() {
-    dbg!(either_broke_because_of_mismatch());
+    dbg!(or_broke_by_being_ambiguous());
 }
